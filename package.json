@@ -1,0 +1,145 @@
+{
+  "name": "expert-vscode",
+  "displayName": "Code Expert",
+  "description": "VS Code integration for ETH Zürich's Code Expert (expert.ethz.ch). Unofficial.",
+  "version": "0.1.0",
+  "publisher": "ffabbr",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ffabbr/expert-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ffabbr/expert-vscode/issues"
+  },
+  "homepage": "https://github.com/ffabbr/expert-vscode#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "ETH",
+    "ETHZ",
+    "Code Expert",
+    "education",
+    "ETH Zürich"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeexpert.signIn",
+        "title": "Code Expert: Sign In"
+      },
+      {
+        "command": "codeexpert.signOut",
+        "title": "Code Expert: Sign Out"
+      },
+      {
+        "command": "codeexpert.refresh",
+        "title": "Code Expert: Refresh Tree",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codeexpert.openTask",
+        "title": "Code Expert: Open Task"
+      },
+      {
+        "command": "codeexpert.runTests",
+        "title": "Code Expert: Run Public Tests",
+        "icon": "$(play)"
+      },
+      {
+        "command": "codeexpert.submit",
+        "title": "Code Expert: Submit",
+        "icon": "$(cloud-upload)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeexpert",
+          "title": "Code Expert",
+          "icon": "$(mortar-board)"
+        }
+      ]
+    },
+    "views": {
+      "codeexpert": [
+        {
+          "id": "codeexpert.tree",
+          "name": "Tasks"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codeexpert.refresh",
+          "when": "view == codeexpert.tree",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "codeexpert.runTests",
+          "when": "codeexpert.hasTask && resourceScheme == file",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codeexpert.submit",
+          "when": "codeexpert.hasTask && resourceScheme == file",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codeexpert.runTests",
+          "when": "codeexpert.hasTask"
+        },
+        {
+          "command": "codeexpert.submit",
+          "when": "codeexpert.hasTask"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Expert",
+      "properties": {
+        "codeexpert.syncRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Local root directory for synced Code Expert projects. Empty = ~/CodeExpert."
+        },
+        "codeexpert.apiBase": {
+          "type": "string",
+          "default": "https://expert.ethz.ch",
+          "description": "Code Expert base URL (the web app — Socket.IO endpoint is /socket.io)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.3",
+    "socket.io-msgpack-parser": "^3.0.2"
+  }
+}
